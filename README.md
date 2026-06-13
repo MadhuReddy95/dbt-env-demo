@@ -35,9 +35,9 @@ schema: "raw{{ {'prod':'','stage':'_stg','tst':'_tst','dev':''}[env_var('DBT_ENV
 | `tst`           | `raw_tst`  | isolated test copy        |
 
 `dbt compile` resolves `stg_orders` to `from "dev"."raw"."raw_orders"`; with
-`DBT_ENV=stage` the same model file, unchanged, resolves to `raw_stg`. One
-environment variable repoints every source: no code edit, no per-source
-switching.
+`DBT_ENV=stage` the same model file, unchanged, resolves it to
+`from "dev"."raw_stg"."raw_orders"`. One environment variable repoints every
+source: no code edit, no per-source switching.
 
 ### 2. The target chooses the output schema
 
