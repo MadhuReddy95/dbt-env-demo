@@ -27,15 +27,17 @@ because someone exported an env var.
 schema: "raw{{ {'prod':'','stage':'_stg','tst':'_tst','dev':''}[env_var('DBT_ENV','dev')] }}"
 ```
 
-| `DBT_ENV`        | source schema read |
-|------------------|--------------------|
-| `dev` (default)  | `raw`              |
-| `prod`           | `raw`              |
-| `stage`          | `raw_stg`          |
-| `tst`            | `raw_tst`          |
+| `DBT_ENV`       | reads from | why                       |
+|-----------------|------------|---------------------------|
+| `dev` (default) | `raw`      | sandbox reads real source |
+| `prod`          | `raw`      | production source         |
+| `stage`         | `raw_stg`  | isolated stage copy       |
+| `tst`           | `raw_tst`  | isolated test copy        |
 
-So `dbt compile` resolves `stg_orders` to `from "dev"."raw"."raw_orders"`, while
-`DBT_ENV=stage` resolves it to `from "dev"."raw_stg"."raw_orders"`.
+`dbt compile` resolves `stg_orders` to `from "dev"."raw"."raw_orders"`; with
+`DBT_ENV=stage` the same model file, unchanged, resolves to `raw_stg`. One
+environment variable repoints every source: no code edit, no per-source
+switching.
 
 ### 2. The target chooses the output schema
 
