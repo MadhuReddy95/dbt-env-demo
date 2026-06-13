@@ -1,0 +1,11 @@
+env_demo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      schema: "dbt_{{ env_var('USER', 'me') }}"
+    prod:
+      type: duckdb
+      path: "{{ env_var('DBT_DB', 'dev.duckdb') }}"
+      schema: main

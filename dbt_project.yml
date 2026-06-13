@@ -1,0 +1,15 @@
+name: 'env_demo'
+version: '1.0.0'
+profile: 'env_demo'
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+on-run-start: "{{ assert_valid_env() }}"
+
+models:
+  env_demo:
+    staging:
+      +schema: staging
+    marts:
+      +schema: marts
